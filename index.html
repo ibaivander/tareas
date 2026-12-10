@@ -17,13 +17,13 @@
 /* Colores y tipografía */
 :root{
   --acc:#3651e8;--acc2:#5b7cff;--bg:#f3f4f8;--card:#ffffff;--ink:#14161f;--soft:#6e7385;--faint:#a3a7b5;--line:#e8e9ef;
-  --alta:#f0443a;--alta-t:#fde9e7;--media:#f59a0c;--media-t:#fef2dc;--baja:#12a87a;--baja-t:#dcf5ec;
+  --alta:#e5443b;--alta-t:#fde9e7;--media:#ea7f0a;--media-t:#fef2dc;--baja:#0f9a6c;--baja-t:#dcf5ec;--acct:#e8ecff;
   --sombra:0 1px 2px rgba(20,22,40,.05),0 6px 18px rgba(20,22,40,.06);
   --redondo:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --acc:#4a64f0;--acc2:#6d88ff;--bg:#0c0d12;--card:#191b22;--ink:#f1f2f6;--soft:#9a9fb0;--faint:#5d6272;--line:#262833;
-  --alta-t:#3b1a19;--media-t:#3a2a10;--baja-t:#0f3127;--sombra:0 1px 2px rgba(0,0,0,.4);
+  --alta-t:#3b1a19;--media-t:#3a2a10;--baja-t:#0f3127;--acct:#1d2347;--sombra:0 1px 2px rgba(0,0,0,.4);
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html{background:var(--bg)}
@@ -72,7 +72,7 @@ header::after{width:150px;height:150px;right:60px;bottom:-95px;background:rgba(2
 .stat .k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--soft)}
 .stat .k i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .stat b{display:block;margin-top:2px;font:800 26px/1.1 var(--redondo);color:var(--ink)}
-.p-alta{--c:var(--alta);--t:var(--alta-t)}.p-media{--c:var(--media);--t:var(--media-t)}.p-baja{--c:var(--baja);--t:var(--baja-t)}
+.p-alta{--c:var(--alta);--t:var(--alta-t);--g:#f86b54;--sh:rgba(229,68,59,.45)}.p-media{--c:var(--media);--t:var(--media-t);--g:#f8a42c;--sh:rgba(234,127,10,.45)}.p-baja{--c:var(--baja);--t:var(--baja-t);--g:#22bb86;--sh:rgba(15,154,108,.45)}
 </style>
 <nav class="stats" aria-label="Resumen por prioridad">
   <button class="stat p-alta" data-ir="alta"><span class="k"><i></i>Alta</span><b id="nAlta">0</b></button>
@@ -89,20 +89,24 @@ main{padding:4px 16px 0}
 .sec h2 .n{margin-left:auto;font:700 13px -apple-system,sans-serif;color:var(--soft);background:var(--card);border-radius:20px;padding:3px 10px;box-shadow:var(--sombra)}
 .item{position:relative;margin-bottom:10px;border-radius:18px;animation:entra .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
-.borrarFondo{position:absolute;inset:0;border-radius:18px;background:var(--alta);opacity:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:22px;color:#fff;font-weight:700;font-size:15px}
+.borrarFondo{position:absolute;inset:0;border-radius:18px;background:#2a2c37;opacity:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:22px;color:#fff;font-weight:700;font-size:15px}
 .desliza .borrarFondo{opacity:1}
 .borrarFondo svg{width:20px;height:20px}
-.card{position:relative;display:flex;align-items:flex-start;gap:14px;background:var(--card);border-radius:18px;padding:15px 16px 14px;box-shadow:var(--sombra);transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.card{position:relative;display:flex;align-items:flex-start;gap:14px;background:linear-gradient(135deg,var(--g),var(--c));color:#fff;border-radius:18px;padding:15px 16px 14px;box-shadow:0 8px 18px -8px var(--sh);transition:transform .25s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .card.arrastre{transition:none}
-.chk{flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;border:2.4px solid var(--c);display:grid;place-items:center;transition:background .2s,transform .2s}
+.chk{flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;border:2.4px solid rgba(255,255,255,.92);display:grid;place-items:center;transition:background .2s,transform .2s}
 .chk svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:.2s}
-.hecha .chk{background:var(--c)}
+.card.hecha{background:var(--card);color:var(--ink);box-shadow:var(--sombra)}
+.hecha .chk{background:var(--c);border-color:var(--c)}
 .hecha .chk svg{opacity:1;transform:none}
 .chk:active{transform:scale(.88)}
 .cuerpo{flex:1;text-align:left;display:block;padding:0}
-.cuerpo .tx{display:block;font-size:16.5px;font-weight:500;line-height:1.35;word-break:break-word;color:var(--ink)}
-.meta{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px;color:var(--soft)}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:20px;background:var(--t);color:var(--c);font-weight:700;font-size:12.5px}
+.cuerpo .tx{display:block;font-size:17px;font-weight:600;line-height:1.35;word-break:break-word;color:#fff}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,.9)}
+.hecha .meta{color:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:20px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}
+.pill.hoy{background:#fff;color:var(--c)}
+.pill.vencida{background:#fff;color:#c92a22}
 .pill svg{width:12px;height:12px}
 .hecha .tx{color:var(--faint);text-decoration:line-through}
 .hecha .pill{background:var(--line);color:var(--faint)}
@@ -192,6 +196,11 @@ main{padding:4px 16px 0}
 .prio button b{font-size:15.5px}
 .prio button small{font-size:12px;color:var(--soft);line-height:1.2}
 .prio button[aria-pressed="true"]{border-color:var(--c);background:var(--t)}
+.fechas{display:flex;flex-wrap:wrap;gap:8px}
+.fechas button,.elegir{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:21px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;border:2px solid transparent;overflow:hidden}
+.elegir svg{width:17px;height:17px;color:var(--acc)}
+.fechas .on{border-color:var(--acc);color:var(--acc);background:var(--acct)}
+.elegir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;border:0;cursor:pointer}
 #guardar{width:100%;min-height:54px;margin-top:22px;border-radius:16px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-weight:700;font-size:17px;box-shadow:0 8px 20px rgba(54,81,232,.3)}
 #guardar:disabled{opacity:.4;box-shadow:none}
 #borrar{width:100%;min-height:50px;margin-top:10px;color:var(--alta);font-weight:600;font-size:16px}
@@ -211,6 +220,13 @@ main{padding:4px 16px 0}
       <button type="button" class="p-media" data-p="media" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg><b>Media</b><small>Esta semana</small></button>
       <button type="button" class="p-baja" data-p="baja" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg><b>Baja</b><small>Cuando puedas</small></button>
     </div>
+    <p class="lbl">Fecha límite</p>
+    <div class="fechas" role="group" aria-label="Fecha límite">
+      <button type="button" data-f="">Sin fecha</button>
+      <button type="button" data-f="hoy">Hoy</button>
+      <button type="button" data-f="manana">Mañana</button>
+      <label class="elegir" id="elegir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="fechaTxt">Elegir fecha</span><input type="date" id="fechaIn" aria-label="Elegir fecha límite"></label>
+    </div>
     <button type="submit" id="guardar" disabled>Añadir tarea</button>
     <button type="button" id="borrar" hidden>Eliminar tarea</button>
   </div>
@@ -224,7 +240,35 @@ main{padding:4px 16px 0}
   var NOMBRE = { alta: 'Alta', media: 'Media', baja: 'Baja' };
   var CLAVE = 'tareas.v1';
   var tareas = [];
-  var editando = null, prio = 'media';
+  var editando = null, prio = 'media', limite = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function deYmd(s) { var q = String(s).split('-'); return new Date(+q[0], +q[1] - 1, +q[2]); }
+  function hoy0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function diasHasta(s) { return Math.round((deYmd(s) - hoy0()) / 86400000); }
+  function enDias(n) { var d = hoy0(); d.setDate(d.getDate() + n); return ymd(d); }
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function corta(s) { var d = deYmd(s); return d.getDate() + ' ' + MESES[d.getMonth()]; }
+  function etiquetaLimite(s) {
+    var n = diasHasta(s);
+    if (n < -1) return { t: 'Venció hace ' + (-n) + ' días', c: 'vencida' };
+    if (n === -1) return { t: 'Venció ayer', c: 'vencida' };
+    if (n === 0) return { t: 'Vence hoy', c: 'hoy' };
+    if (n === 1) return { t: 'Para mañana', c: '' };
+    if (n < 7) return { t: 'Para el ' + DIAS[deYmd(s).getDay()], c: '' };
+    return { t: 'Para el ' + corta(s), c: '' };
+  }
+  function ponerLimite(v) {
+    limite = v || null;
+    var hoy = enDias(0), man = enDias(1), cual = !limite ? '' : limite === hoy ? 'hoy' : limite === man ? 'manana' : 'otra';
+    var bs = document.querySelectorAll('.fechas button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-f') === cual);
+    $('elegir').classList.toggle('on', cual === 'otra');
+    $('fechaTxt').textContent = cual === 'otra' ? DIAS_C[deYmd(limite).getDay()] + ' ' + corta(limite) : 'Elegir fecha';
+    try { $('fechaIn').value = limite || ''; } catch (e) {}
+  }
 
   /* Si algo falla, se ve en pantalla en lugar de no hacer nada */
   window.addEventListener('error', function (e) { aviso('Error: ' + (e.message || 'desconocido'), null); });
@@ -252,6 +296,7 @@ main{padding:4px 16px 0}
     $('borrar').hidden = !t;
     $('texto').value = t ? t.texto : '';
     ponerPrio(t ? t.p : 'media');
+    ponerLimite(t ? t.limite : null);
     $('aviso').textContent = AVISO;
     revisar();
     document.body.classList.add('abierta');
@@ -282,8 +327,8 @@ main{padding:4px 16px 0}
     if (d) { texto = d.texto; prio = d.p; }
     texto = texto.replace(/\s+/g, ' ');
     if (!texto) return;
-    if (editando) { editando.texto = texto; editando.p = prio; }
-    else tareas.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), texto: texto, p: prio, creada: Date.now(), hecha: false });
+    if (editando) { editando.texto = texto; editando.p = prio; editando.limite = limite; }
+    else tareas.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), texto: texto, p: prio, limite: limite, creada: Date.now(), hecha: false });
     guardarDatos(); pintar(); cerrar();
   }
 
@@ -341,29 +386,48 @@ main{padding:4px 16px 0}
   var pbs = document.querySelectorAll('.prio button');
   for (var i = 0; i < pbs.length; i++) pbs[i].addEventListener('click', function () { ponerPrio(this.getAttribute('data-p')); });
 
+  var fbs = document.querySelectorAll('.fechas button');
+  for (var k = 0; k < fbs.length; k++) fbs[k].addEventListener('click', function () {
+    var f = this.getAttribute('data-f');
+    ponerLimite(f === 'hoy' ? enDias(0) : f === 'manana' ? enDias(1) : null);
+  });
+  function fechaElegida() { var v = $('fechaIn').value; ponerLimite(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null); }
+  $('fechaIn').addEventListener('change', fechaElegida);
+  $('fechaIn').addEventListener('input', fechaElegida);
+
   /* ---------- Pintar la lista ---------- */
   var FLAG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
   var PAPELERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
   function cuando(ms) {
     var d = new Date(ms), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     var dia = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     var n = Math.round((hoy - dia) / 86400000);
-    if (n <= 0) return 'Hoy';
-    if (n === 1) return 'Ayer';
-    if (n < 7) return 'Hace ' + n + ' días';
-    try { return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); } catch (e) { return d.getDate() + '/' + (d.getMonth() + 1); }
+    if (n <= 0) return 'Añadida hoy';
+    if (n === 1) return 'Añadida ayer';
+    if (n < 7) return 'Añadida hace ' + n + ' días';
+    return 'Añadida el ' + d.getDate() + ' ' + MESES[d.getMonth()];
+  }
+  function extra(t) {
+    if (t.hecha) return '<span>Completada</span>';
+    if (t.limite) { var e = etiquetaLimite(t.limite); return '<span class="pill ' + e.c + '">' + CAL + esc(e.t) + '</span>'; }
+    return '<span>' + cuando(t.creada) + '</span>';
+  }
+  function porLimite(a, b) {
+    if (a.limite && b.limite) return a.limite < b.limite ? -1 : a.limite > b.limite ? 1 : 0;
+    return a.limite ? -1 : b.limite ? 1 : 0;
   }
   function fila(t) {
     return '<div class="item" data-id="' + esc(t.id) + '"><div class="borrarFondo">' + PAPELERA + 'Eliminar</div>' +
       '<div class="card p-' + t.p + (t.hecha ? ' hecha' : '') + '">' +
       '<button type="button" class="chk" data-acc="check" aria-label="' + (t.hecha ? 'Marcar como pendiente' : 'Completar') + '">' + CHECK + '</button>' +
       '<button type="button" class="cuerpo" data-acc="editar"><span class="tx">' + esc(t.texto) + '</span>' +
-      '<span class="meta"><span class="pill">' + FLAG + NOMBRE[t.p] + '</span>' + (t.hecha ? 'Completada' : cuando(t.creada)) + '</span></button>' +
+      '<span class="meta"><span class="pill">' + FLAG + NOMBRE[t.p] + '</span>' + extra(t) + '</span></button>' +
       '</div></div>';
   }
   function pintar() {
-    var pend = tareas.filter(function (t) { return !t.hecha; }).sort(function (a, b) { return ORDEN[a.p] - ORDEN[b.p] || a.creada - b.creada; });
+    var pend = tareas.filter(function (t) { return !t.hecha; }).sort(function (a, b) { return ORDEN[a.p] - ORDEN[b.p] || porLimite(a, b) || a.creada - b.creada; });
     var hechas = tareas.filter(function (t) { return t.hecha; }).sort(function (a, b) { return (b.hechaEn || 0) - (a.hechaEn || 0); });
     var cuenta = { alta: 0, media: 0, baja: 0 };
     pend.forEach(function (t) { cuenta[t.p]++; });
@@ -383,7 +447,12 @@ main{padding:4px 16px 0}
     $('anilloVal').setAttribute('stroke-dashoffset', String(163.4 * (1 - pct / 100)));
     if (pend.length) {
       $('progTit').textContent = pend.length + (pend.length === 1 ? ' tarea pendiente' : ' tareas pendientes');
-      $('progSub').textContent = cuenta.alta ? cuenta.alta + (cuenta.alta === 1 ? ' es urgente' : ' son urgentes') : 'Nada urgente por ahora';
+      var venc = 0, paraHoy = 0, partes = [];
+      pend.forEach(function (t) { if (t.limite) { var n = diasHasta(t.limite); if (n < 0) venc++; else if (n === 0) paraHoy++; } });
+      if (cuenta.alta) partes.push(cuenta.alta + (cuenta.alta === 1 ? ' urgente' : ' urgentes'));
+      if (venc) partes.push(venc + (venc === 1 ? ' vencida' : ' vencidas'));
+      if (paraHoy) partes.push(paraHoy + ' para hoy');
+      $('progSub').textContent = partes.length ? partes.join(' · ') : 'Nada urgente por ahora';
     } else if (hechas.length) { $('progTit').textContent = '¡Todo hecho!'; $('progSub').textContent = 'Has completado todas tus tareas'; }
     else { $('progTit').textContent = 'Sin tareas'; $('progSub').textContent = 'Añade la primera con el botón de abajo'; }
   }
