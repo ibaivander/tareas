@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tareas</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tareas">
+<meta name="theme-color" content="#14161f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;
+  --head:#14161f;--bg:#f2f2f7;--card:#fff;--ink:#111;--soft:#6b6b73;--line:#e3e3e8;
+  --alta:#e5342b;--media:#f08a00;--baja:#2f9e55;--acc:#3b5bff;}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f2f2f7;--soft:#9a9aa2;--line:#2c2c2e;--acc:#6b84ff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--head);color:#fff;padding:18px 20px 22px;padding-top:calc(18px + env(safe-area-inset-top))}
+.sa header{padding-top:calc(18px + max(env(safe-area-inset-top),20px))}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.5px}
+#resumen{margin:4px 0 0;color:#b9bccb;font-size:15px}
+
+main{padding:6px 16px}
+.grupo{margin-top:18px}
+.grupo h2{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:14px;font-weight:700;color:var(--soft);text-transform:none}
+.grupo h2 .cnt{margin-left:auto;font-weight:600}
+.lista{background:var(--card);border-radius:14px;overflow:hidden}
+.t{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;border-top:1px solid var(--line);position:relative}
+.t:first-child{border-top:0}
+.t::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center}
+.chk svg{width:16px;height:16px;opacity:0}
+.hecha .chk{background:var(--c)}.hecha .chk svg{opacity:1}
+.txt{flex:1;text-align:left;padding:4px 0;word-break:break-word}
+.hecha .txt{color:var(--soft);text-decoration:line-through}
+.barras{flex:none;display:flex;align-items:flex-end;gap:2px;height:16px}
+.barras i{width:4px;border-radius:1px;background:var(--line)}
+.barras i:nth-child(1){height:6px}.barras i:nth-child(2){height:11px}.barras i:nth-child(3){height:16px}
+.barras i.on{background:var(--c)}
+.p-alta{--c:var(--alta)}.p-media{--c:var(--media)}.p-baja{--c:var(--baja)}
+
+#vacio{text-align:center;color:var(--soft);padding:70px 30px 0}
+#vacio b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+#hechas{margin-top:26px}
+#hechas summary{list-style:none;display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:14px;font-weight:700;color:var(--soft);min-height:32px}
+#hechas summary::-webkit-details-marker{display:none}
+#hechas summary::before{content:"▸";transition:transform .2s}
+#hechas[open] summary::before{transform:rotate(90deg)}
+#limpiar{margin:10px 4px;color:var(--alta);font-size:15px;min-height:44px}
+
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;border-radius:32px;background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(30,40,120,.35);overflow:hidden;z-index:5}
+.fab button{display:flex;white-space:nowrap;align-items:center;gap:8px;height:58px;padding:0 22px;font-weight:700;font-size:17px}
+.fab .mic{border-left:1px solid rgba(255,255,255,.3);padding:0 20px}
+.fab svg{width:22px;height:22px}
+
+#velo{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#hoja{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:10;max-width:620px;margin:0 auto}
+.abierta #velo{opacity:1;pointer-events:auto}.abierta #hoja{transform:none}
+.asa{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.fila{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fila h3{margin:0;font-size:19px}
+.fila button{color:var(--acc);min-height:44px;padding:0 4px}
+.campo{display:flex;gap:10px;align-items:flex-start}
+textarea{flex:1;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:84px;resize:none}
+textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+#dictar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--acc)}
+#dictar svg{width:24px;height:24px}
+#dictar.escuchando{background:var(--alta);border-color:var(--alta);color:#fff;animation:pulso 1.2s infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 10px rgba(229,52,43,.2)}}
+#aviso{min-height:20px;margin:8px 2px 4px;font-size:14px;color:var(--soft)}
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.prio button{min-height:48px;border-radius:12px;border:2px solid var(--line);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.prio button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+.prio button[aria-pressed=true] .barras i{background:rgba(255,255,255,.45)}.prio button[aria-pressed=true] .barras i.on{background:#fff}
+#guardar{width:100%;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700}
+#guardar:disabled{opacity:.4}
+#borrar{width:100%;min-height:48px;margin-top:8px;color:var(--alta);font-weight:600}
+#deshacer{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));background:#2a2c38;color:#fff;border-radius:12px;padding:6px 6px 6px 16px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:6;max-width:520px;margin:0 auto}
+#deshacer.ver{opacity:1;transform:none;pointer-events:auto}
+#deshacer button{color:#9fb0ff;font-weight:700;min-height:44px;padding:0 12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tareas</h1>
+  <p id="resumen">Sin tareas pendientes</p>
+</header>
+
+<main>
+  <div id="vacio" hidden><b>Nada pendiente</b>Pulsa «Nueva tarea» o el micrófono para añadir la primera.</div>
+  <div id="grupos"></div>
+  <details id="hechas" hidden>
+    <summary id="hechasTit">Completadas</summary>
+    <div class="lista" id="hechasLista"></div>
+    <button id="limpiar">Borrar completadas</button>
+  </details>
+</main>
+
+<div class="fab">
+  <button id="nueva" aria-label="Nueva tarea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva tarea</button>
+  <button id="nuevaVoz" class="mic" aria-label="Añadir tarea por voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+</div>
+
+<div id="deshacer"><span id="deshacerTxt">Tarea eliminada</span><button id="deshacerBtn">Deshacer</button></div>
+
+<div id="velo"></div>
+<form id="hoja" role="dialog" aria-labelledby="hojaTit" autocomplete="off">
+  <div class="asa"></div>
+  <div class="fila"><button type="button" id="cancelar">Cancelar</button><h3 id="hojaTit">Nueva tarea</h3><span style="width:70px"></span></div>
+  <div class="campo">
+    <textarea id="texto" rows="3" placeholder="¿Qué tienes que hacer?" enterkeyhint="done"></textarea>
+    <button type="button" id="dictar" aria-label="Dictar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </div>
+  <p id="aviso">Consejo: si dices «prioridad alta» al final, se asigna sola.</p>
+  <div class="prio" role="group" aria-label="Prioridad">
+    <button type="button" class="p-alta" data-p="alta" aria-pressed="false"><span class="barras"><i class="on"></i><i class="on"></i><i class="on"></i></span>Alta</button>
+    <button type="button" class="p-media" data-p="media" aria-pressed="true"><span class="barras"><i class="on"></i><i class="on"></i><i></i></span>Media</button>
+    <button type="button" class="p-baja" data-p="baja" aria-pressed="false"><span class="barras"><i class="on"></i><i></i><i></i></span>Baja</button>
+  </div>
+  <button type="submit" id="guardar" disabled>Añadir</button>
+  <button type="button" id="borrar" hidden>Eliminar tarea</button>
+</form>
+
+<script>
+{
+const ORDEN = {alta:0, media:1, baja:2};
+const NOMBRE = {alta:'Alta', media:'Media', baja:'Baja'};
+const BARRAS = {alta:3, media:2, baja:1};
+const CLAVE = 'tareas.v1';
+const $ = id => document.getElementById(id);
+
+const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+if (standalone) document.documentElement.classList.add('sa');
+
+let tareas = [];
+try { tareas = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { tareas = []; }
+const guardarDatos = () => { try { localStorage.setItem(CLAVE, JSON.stringify(tareas)); } catch (e) {} };
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const barras = p => '<span class="barras" aria-hidden="true">' + [1,2,3].map(n => '<i class="' + (n <= BARRAS[p] ? 'on' : '') + '"></i>').join('') + '</span>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const fila = t => '<div class="t p-' + t.p + (t.hecha ? ' hecha' : '') + '" data-id="' + esc(t.id) + '">' +
+  '<button class="chk" data-acc="check" aria-label="' + (t.hecha ? 'Marcar como pendiente' : 'Completar') + '">' + CHECK + '</button>' +
+  '<button class="txt" data-acc="editar">' + esc(t.texto) + '</button>' + barras(t.p) + '</div>';
+
+function pintar() {
+  const pend = tareas.filter(t => !t.hecha).sort((a, b) => ORDEN[a.p] - ORDEN[b.p] || a.creada - b.creada);
+  const hechas = tareas.filter(t => t.hecha).sort((a, b) => b.hechaEn - a.hechaEn);
+  $('grupos').innerHTML = ['alta','media','baja'].map(p => {
+    const g = pend.filter(t => t.p === p);
+    if (!g.length) return '';
+    return '<section class="grupo p-' + p + '"><h2>' + barras(p) + 'Prioridad ' + NOMBRE[p].toLowerCase() + '<span class="cnt">' + g.length + '</span></h2><div class="lista">' + g.map(fila).join('') + '</div></section>';
+  }).join('');
+  $('vacio').hidden = pend.length > 0;
+  $('hechas').hidden = !hechas.length;
+  $('hechasTit').textContent = 'Completadas (' + hechas.length + ')';
+  $('hechasLista').innerHTML = hechas.map(fila).join('');
+  const nA = pend.filter(t => t.p === 'alta').length;
+  $('resumen').textContent = pend.length
+    ? pend.length + (pend.length === 1 ? ' pendiente' : ' pendientes') + (nA ? ' · ' + nA + ' de prioridad alta' : '')
+    : 'Sin tareas pendientes';
+}
+
+/* ---------- Hoja de añadir / editar ---------- */
+let editando = null, prio = 'media';
+function ponerPrio(p) {
+  prio = p;
+  document.querySelectorAll('.prio button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+}
+const AVISO = 'Consejo: si dices «prioridad alta» al final, se asigna sola.';
+function abrir(t) {
+  editando = t || null;
+  $('hojaTit').textContent = t ? 'Editar tarea' : 'Nueva tarea';
+  $('guardar').textContent = t ? 'Guardar' : 'Añadir';
+  $('borrar').hidden = !t;
+  $('texto').value = t ? t.texto : '';
+  ponerPrio(t ? t.p : 'media');
+  $('aviso').textContent = AVISO;
+  actualizar();
+  document.body.classList.add('abierta');
+}
+function cerrar() {
+  pararVoz();
+  $('texto').blur();
+  document.body.classList.remove('abierta');
+}
+
+const RE_FIN = /[\s,;:.\-–]*(?:con\s+)?prioridad\s+(alta|media|baja)[\s.!]*$/i;
+const RE_INI = /^\s*(?:con\s+)?prioridad\s+(alta|media|baja)[\s,;:.\-–]*/i;
+function detectarPrio(txt) {
+  const m = txt.match(RE_FIN) || txt.match(RE_INI);
+  if (!m) return null;
+  let limpio = txt.slice(0, m.index) + txt.slice(m.index + m[0].length);
+  limpio = limpio.trim();
+  if (limpio) limpio = limpio[0].toUpperCase() + limpio.slice(1);
+  return { p: m[1].toLowerCase(), texto: limpio };
+}
+function actualizar() {
+  const d = detectarPrio($('texto').value);
+  if (d) ponerPrio(d.p);
+  $('guardar').disabled = !(d ? d.texto : $('texto').value.trim());
+}
+
+$('hoja').addEventListener('submit', e => {
+  e.preventDefault();
+  let texto = $('texto').value.trim();
+  const d = detectarPrio(texto);
+  if (d) { texto = d.texto; prio = d.p; }
+  if (!texto) return;
+  texto = texto.replace(/\s+/g, ' ');
+  if (editando) { editando.texto = texto; editando.p = prio; }
+  else tareas.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), texto, p: prio, creada: Date.now(), hecha: false });
+  guardarDatos(); pintar(); cerrar();
+});
+$('texto').addEventListener('input', actualizar);
+$('texto').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!$('guardar').disabled) $('hoja').requestSubmit ? $('hoja').requestSubmit() : $('guardar').click(); } });
+document.querySelectorAll('.prio button').forEach(b => b.addEventListener('click', () => ponerPrio(b.dataset.p)));
+$('cancelar').addEventListener('click', cerrar);
+$('velo').addEventListener('click', cerrar);
+
+/* ---------- Voz ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let reco = null, vozRota = false;
+try { vozRota = localStorage.getItem('tareas.vozRota') === '1'; } catch (e) {}
+// En las apps de la pantalla de inicio de iOS el dictado web no está disponible: se usa el del teclado.
+const usarTeclado = () => !SR || vozRota || (standalone && /iP(hone|ad|od)/.test(navigator.userAgent));
+
+function dictadoTeclado() {
+  $('texto').focus();
+  $('aviso').textContent = 'Toca el micrófono 🎤 del teclado (abajo) para dictar.';
+}
+function pararVoz() {
+  if (reco) { try { reco.stop(); } catch (e) {} }
+  $('dictar').classList.remove('escuchando');
+}
+function empezarVoz() {
+  if (usarTeclado()) return dictadoTeclado();
+  if (reco) return pararVoz();
+  const base = $('texto').value.trim();
+  reco = new SR();
+  reco.lang = 'es-ES';
+  reco.interimResults = true;
+  reco.continuous = false;
+  reco.onstart = () => { $('dictar').classList.add('escuchando'); $('aviso').textContent = 'Escuchando… habla ahora.'; };
+  reco.onresult = e => {
+    const dicho = Array.from(e.results).map(r => r[0].transcript).join('').trim();
+    const t = (base ? base + ' ' : '') + dicho;
+    $('texto').value = t ? t[0].toUpperCase() + t.slice(1) : '';
+    actualizar();
+  };
+  reco.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      vozRota = true; try { localStorage.setItem('tareas.vozRota', '1'); } catch (x) {}
+      $('aviso').textContent = 'Dictado no disponible aquí. Toca el texto y usa el 🎤 del teclado.';
+    } else if (e.error === 'no-speech') {
+      $('aviso').textContent = 'No te he oído. Vuelve a tocar el micrófono.';
+    } else {
+      $('aviso').textContent = 'No se pudo dictar. Usa el 🎤 del teclado.';
+    }
+  };
+  reco.onend = () => {
+    $('dictar').classList.remove('escuchando'); reco = null;
+    if ($('aviso').textContent.startsWith('Escuchando')) $('aviso').textContent = $('texto').value ? 'Revisa el texto y pulsa Añadir.' : AVISO;
+  };
+  try { reco.start(); } catch (e) { reco = null; dictadoTeclado(); }
+}
+$('dictar').addEventListener('click', empezarVoz);
+$('nueva').addEventListener('click', () => { abrir(); $('texto').focus(); });
+$('nuevaVoz').addEventListener('click', () => { abrir(); empezarVoz(); });
+
+/* ---------- Lista: completar, editar, borrar ---------- */
+const buscar = id => tareas.find(t => t.id === id);
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('[data-acc]');
+  if (!b) return;
+  const t = buscar(b.closest('.t').dataset.id);
+  if (!t) return;
+  if (b.dataset.acc === 'check') {
+    t.hecha = !t.hecha; t.hechaEn = t.hecha ? Date.now() : null;
+    guardarDatos(); pintar();
+  } else abrir(t);
+});
+
+let papelera = null, temp = null;
+function avisoDeshacer(msg, copia) {
+  papelera = copia;
+  $('deshacerTxt').textContent = msg;
+  $('deshacer').classList.add('ver');
+  clearTimeout(temp);
+  temp = setTimeout(() => { $('deshacer').classList.remove('ver'); papelera = null; }, 5000);
+}
+$('borrar').addEventListener('click', () => {
+  if (!editando) return;
+  const copia = tareas.slice();
+  tareas = tareas.filter(t => t !== editando);
+  guardarDatos(); pintar(); cerrar();
+  avisoDeshacer('Tarea eliminada', copia);
+});
+$('limpiar').addEventListener('click', () => {
+  const copia = tareas.slice(), n = tareas.filter(t => t.hecha).length;
+  tareas = tareas.filter(t => !t.hecha);
+  guardarDatos(); pintar();
+  avisoDeshacer(n + (n === 1 ? ' completada borrada' : ' completadas borradas'), copia);
+});
+$('deshacerBtn').addEventListener('click', () => {
+  if (papelera) { tareas = papelera; papelera = null; guardarDatos(); pintar(); }
+  $('deshacer').classList.remove('ver');
+});
+
+pintar();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
